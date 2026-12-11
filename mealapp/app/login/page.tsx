@@ -7,15 +7,22 @@ export default async function LoginPage({
 }) {
   const { next, error } = await searchParams;
   return (
-    <main className="mx-auto w-full max-w-md px-5 py-10">
-      <h1 className="mb-1 text-2xl font-bold">Bienvenue 👋</h1>
-      <p className="mb-6 text-neutral-600">Connecte-toi pour commander ton repas.</p>
+    <main className="mx-auto w-full max-w-md flex-1 px-5 pb-16 pt-10">
+      <h1 className="text-4xl font-extrabold leading-none">
+        Un compte, <br />
+        et c’est parti.
+      </h1>
+      <p className="mt-3 text-nori/70">Connecte-toi pour commander ton bowl.</p>
+
       {error && (
-        <p className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">
-          Le lien n’est plus valide. Demande-en un nouveau.
+        <p className="mt-5 rounded-2xl bg-umeboshi/10 p-3 text-sm text-umeboshi-dark">
+          Ce lien n’est plus valide. Demande-en un nouveau avec l’onglet « Lien magique ».
         </p>
       )}
-      <LoginForm next={next ?? "/"} />
+
+      <div className="mt-6 rounded-3xl bg-white p-5 shadow-[0_1px_0_0_rgb(15_42_31/0.08)] ring-1 ring-nori/10">
+        <LoginForm next={next ?? "/"} />
+      </div>
     </main>
   );
 }

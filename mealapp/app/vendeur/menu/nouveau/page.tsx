@@ -11,7 +11,7 @@ export default async function NewDishPage({
   await requireVendor();
   return (
     <div>
-      <h1 className="mb-4 text-xl font-bold">Nouveau plat</h1>
+      <h1 className="mb-4 font-display text-2xl font-extrabold">Nouveau plat</h1>
       <Notice error={error} />
       <DishForm />
     </div>

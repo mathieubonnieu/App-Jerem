@@ -7,8 +7,7 @@ export default function InstallBanner() {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
-    const ua = navigator.userAgent;
-    const isIOS = /iPhone|iPad|iPod/.test(ua);
+    const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
     const standalone =
       window.matchMedia("(display-mode: standalone)").matches ||
       (navigator as unknown as { standalone?: boolean }).standalone === true;
@@ -24,23 +23,26 @@ export default function InstallBanner() {
   if (!show) return null;
 
   return (
-    <div className="mb-5 rounded-xl bg-orange-50 p-4 text-sm text-orange-900">
-      <p className="font-semibold">Installe l’app sur ton iPhone</p>
-      <p className="mt-1">
-        Appuie sur le bouton <strong>Partager</strong> (carré avec une flèche) dans Safari, puis sur{" "}
-        <strong>« Sur l’écran d’accueil »</strong>.
-      </p>
-      <button
-        className="mt-2 font-medium underline"
-        onClick={() => {
-          try {
-            localStorage.setItem("install-banner-dismissed", "1");
-          } catch {}
-          setShow(false);
-        }}
-      >
-        Compris
-      </button>
+    <div className="mb-6 flex items-start gap-3 rounded-3xl bg-edamame p-4 text-sm text-nori">
+      <span className="text-2xl" aria-hidden>📲</span>
+      <div>
+        <p className="font-display text-base font-bold">Garde Pit Stop sur ton écran d’accueil</p>
+        <p className="mt-1">
+          Dans Safari, touche <strong>Partager</strong> (le carré avec une flèche), puis{" "}
+          <strong>Sur l’écran d’accueil</strong>.
+        </p>
+        <button
+          className="mt-2 font-semibold underline underline-offset-2"
+          onClick={() => {
+            try {
+              localStorage.setItem("install-banner-dismissed", "1");
+            } catch {}
+            setShow(false);
+          }}
+        >
+          C’est fait
+        </button>
+      </div>
     </div>
   );
 }

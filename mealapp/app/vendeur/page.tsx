@@ -22,44 +22,58 @@ export default async function VendorDashboard() {
   const hasDay = (days?.length ?? 0) > 0;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div className="grid grid-cols-3 gap-3">
-        <Stat value={activeDishes ?? 0} label="plats actifs" />
-        <Stat value={days?.length ?? 0} label="jours à venir" />
-        <Stat value={paidOrders ?? 0} label="commandes payées" />
+        <Stat value={activeDishes ?? 0} label="plats au menu" tone="bg-edamame" />
+        <Stat value={days?.length ?? 0} label="jours à venir" tone="bg-white" />
+        <Stat value={paidOrders ?? 0} label="commandes à servir" tone="bg-white" />
       </div>
 
       {!(hasDish && hasDay) && (
-        <section className="rounded-2xl border border-orange-200 bg-orange-50 p-4">
-          <h2 className="font-semibold text-orange-900">Pour ouvrir ton premier service</h2>
-          <ul className="mt-2 space-y-1 text-sm text-orange-900">
-            <li>{hasDish ? "✅" : "⬜"} <Link href="/vendeur/menu" className="underline">Ajouter au moins un plat au menu</Link></li>
-            <li>{hasDay ? "✅" : "⬜"} <Link href="/vendeur/jours" className="underline">Ouvrir un jour de service avec ses créneaux</Link></li>
+        <section className="rounded-3xl bg-sesame p-5">
+          <h2 className="text-xl font-extrabold">Pour ouvrir ton premier service</h2>
+          <ul className="mt-3 space-y-2 font-medium">
+            <li>
+              {hasDish ? "✅" : "⬜"}{" "}
+              <Link href="/vendeur/menu" className="underline underline-offset-2">Ajoute au moins un plat au menu</Link>
+            </li>
+            <li>
+              {hasDay ? "✅" : "⬜"}{" "}
+              <Link href="/vendeur/jours" className="underline underline-offset-2">Ouvre un jour de service et ses créneaux</Link>
+            </li>
           </ul>
         </section>
       )}
 
       <section>
-        <div className="mb-2 flex items-center justify-between">
-          <h2 className="text-lg font-semibold">Prochains services</h2>
-          <Link href="/vendeur/jours" className="text-sm font-medium text-orange-700 hover:underline">Gérer</Link>
+        <div className="mb-3 flex items-end justify-between">
+          <h2 className="text-2xl font-extrabold">Prochains services</h2>
+          <Link href="/vendeur/jours" className="text-sm font-semibold text-umeboshi hover:underline">
+            Gérer les jours
+          </Link>
         </div>
-        {!hasDay && <p className="text-neutral-500">Aucun jour de service prévu.</p>}
-        <ul className="space-y-2">
+        {!hasDay && (
+          <p className="rounded-3xl border-2 border-dashed border-nori/15 p-6 text-center text-nori/60">
+            Aucun jour de service prévu. Crée le premier dans « Jours & créneaux ».
+          </p>
+        )}
+        <ul className="space-y-3">
           {days?.map((d) => {
             const pct = d.max_meals > 0 ? Math.min(100, Math.round((d.reserved / d.max_meals) * 100)) : 0;
             return (
-              <li key={d.service_day_id} className="rounded-xl border border-neutral-200 bg-white p-4">
-                <div className="flex items-center justify-between">
-                  <span className="font-medium first-letter:uppercase">{formatDay(d.service_date)}</span>
-                  <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${d.is_open ? "bg-green-100 text-green-800" : "bg-neutral-200 text-neutral-600"}`}>
+              <li key={d.service_day_id} className="rounded-3xl bg-white p-4 ring-1 ring-nori/10">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-display text-lg font-bold first-letter:uppercase">{formatDay(d.service_date)}</span>
+                  <span className={`rounded-full px-3 py-0.5 text-xs font-bold ${d.is_open ? "bg-edamame text-nori" : "bg-nori/10 text-nori/60"}`}>
                     {d.is_open ? "Ouvert" : "Fermé"}
                   </span>
                 </div>
-                <div className="mt-2 h-2 overflow-hidden rounded-full bg-neutral-100">
-                  <div className="h-full rounded-full bg-orange-500" style={{ width: `${pct}%` }} />
+                <div className="mt-3 h-3 overflow-hidden rounded-full bg-nori/10">
+                  <div className="h-full rounded-full bg-umeboshi" style={{ width: `${pct}%` }} />
                 </div>
-                <p className="mt-1 text-sm text-neutral-500">{d.reserved} / {d.max_meals} repas réservés</p>
+                <p className="mt-1.5 text-sm text-nori/60">
+                  {d.reserved} sur {d.max_meals} repas réservés
+                </p>
               </li>
             );
           })}
@@ -69,11 +83,11 @@ export default async function VendorDashboard() {
   );
 }
 
-function Stat({ value, label }: { value: number; label: string }) {
+function Stat({ value, label, tone }: { value: number; label: string; tone: string }) {
   return (
-    <div className="rounded-2xl border border-neutral-200 bg-white p-4">
-      <p className="text-3xl font-bold">{value}</p>
-      <p className="text-sm text-neutral-500">{label}</p>
+    <div className={`rounded-3xl p-4 ring-1 ring-nori/10 ${tone}`}>
+      <p className="font-display text-4xl font-extrabold leading-none">{value}</p>
+      <p className="mt-1 text-sm text-nori/70">{label}</p>
     </div>
   );
 }

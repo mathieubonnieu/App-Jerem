@@ -16,15 +16,16 @@ export default function VendorNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="-mx-5 mt-3 flex gap-1 overflow-x-auto px-5 text-sm">
+    <nav className="-mx-5 mt-5 flex gap-1 overflow-x-auto px-5 text-sm">
       {tabs.map((t) => {
         const active = t.exact ? pathname === t.href : pathname.startsWith(t.href);
         return (
           <Link
             key={t.href}
             href={t.href}
-            className={`whitespace-nowrap rounded-t-lg px-4 py-2 font-medium transition-colors ${
-              active ? "bg-neutral-50 text-neutral-900" : "text-neutral-300 hover:bg-neutral-800 hover:text-white"
+            aria-current={active ? "page" : undefined}
+            className={`whitespace-nowrap rounded-t-2xl px-4 py-2.5 font-semibold transition-colors ${
+              active ? "bg-mist text-nori" : "text-white/70 hover:bg-white/10 hover:text-white"
             }`}
           >
             {t.label}
@@ -32,7 +33,7 @@ export default function VendorNav() {
         );
       })}
       {soon.map((label) => (
-        <span key={label} className="cursor-not-allowed whitespace-nowrap px-4 py-2 text-neutral-600" title="Bientôt">
+        <span key={label} className="cursor-not-allowed whitespace-nowrap px-4 py-2.5 text-white/30" title="Bientôt disponible">
           {label}
         </span>
       ))}

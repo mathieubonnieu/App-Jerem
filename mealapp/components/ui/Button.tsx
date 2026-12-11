@@ -1,26 +1,28 @@
 import Link from "next/link";
 import type { ComponentProps } from "react";
 
-type Variant = "primary" | "outline" | "ghost";
+type Variant = "primary" | "outline" | "ghost" | "dark";
 type Size = "sm" | "md";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-xl font-semibold " +
+  "inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap " +
   "transition-all duration-200 ease-out active:scale-95 " +
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-2 " +
-  "disabled:pointer-events-none disabled:opacity-60";
+  "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-umeboshi/30 " +
+  "disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-orange-600 text-white shadow-sm hover:-translate-y-0.5 hover:bg-orange-700 hover:shadow-lg hover:shadow-orange-600/30",
+    "bg-umeboshi text-white shadow-[0_3px_0_0_var(--color-umeboshi-dark)] hover:-translate-y-0.5 hover:shadow-[0_5px_0_0_var(--color-umeboshi-dark)] active:translate-y-0.5 active:shadow-none",
+  dark:
+    "bg-nori text-white hover:-translate-y-0.5 hover:bg-nori/90 hover:shadow-lg hover:shadow-nori/25",
   outline:
-    "border border-orange-600 text-orange-700 hover:-translate-y-0.5 hover:bg-orange-600 hover:text-white hover:shadow-md hover:shadow-orange-600/25",
-  ghost: "text-neutral-600 hover:bg-orange-50 hover:text-orange-700",
+    "border-2 border-nori/15 text-nori hover:border-nori hover:bg-nori hover:text-white",
+  ghost: "text-nori/70 hover:bg-nori/5 hover:text-nori",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "px-3 py-1.5 text-sm",
-  md: "px-4 py-3 text-base",
+  sm: "px-4 py-1.5 text-sm",
+  md: "px-6 py-3 text-base",
 };
 
 function classes(variant: Variant, size: Size, className = "") {

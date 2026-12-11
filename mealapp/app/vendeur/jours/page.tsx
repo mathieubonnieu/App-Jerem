@@ -44,8 +44,8 @@ export default async function DaysPage({
       <Notice error={error} ok={ok} />
 
       <section>
-        <h1 className="mb-3 text-xl font-bold">Ouvrir un jour de service</h1>
-        <form action={createDay} className="space-y-3 rounded-2xl border border-neutral-200 bg-white p-4">
+        <h1 className="mb-3 font-display text-2xl font-extrabold">Ouvrir un jour de service</h1>
+        <form action={createDay} className="space-y-3 rounded-3xl bg-white ring-1 ring-nori/10 p-4">
           <Field label="Date de retrait">
             <input type="date" name="date" min={today} required className={inputClass} />
           </Field>
@@ -65,7 +65,7 @@ export default async function DaysPage({
               <input type="number" name="max_meals" min={0} defaultValue={40} required className={inputClass} />
             </Field>
           </div>
-          <p className="text-sm text-neutral-500">
+          <p className="text-sm text-nori/60">
             Créneaux de 15 minutes. Les commandes ferment automatiquement la veille à 21 h.
           </p>
           <Button className="w-full">Créer le jour</Button>
@@ -73,24 +73,24 @@ export default async function DaysPage({
       </section>
 
       <section>
-        <h2 className="mb-3 text-xl font-bold">Jours à venir</h2>
-        {days?.length === 0 && <p className="text-neutral-500">Aucun jour de service pour le moment.</p>}
+        <h2 className="mb-3 font-display text-2xl font-extrabold">Jours à venir</h2>
+        {days?.length === 0 && <p className="text-nori/60">Aucun jour de service pour le moment.</p>}
         <ul className="space-y-3">
           {days?.map((d) => {
             const s = summary.get(d.service_day_id);
             return (
-              <li key={d.service_day_id} className="rounded-2xl border border-neutral-200 bg-white p-4">
+              <li key={d.service_day_id} className="rounded-3xl bg-white ring-1 ring-nori/10 p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <p className="font-semibold first-letter:uppercase">{formatDay(d.service_date)}</p>
-                    <p className="text-sm text-neutral-500">
+                    <p className="text-sm text-nori/60">
                       {s ? `${s.count} créneaux de ${s.first} à ${s.last} · ${s.capacity} repas max. chacun` : "Aucun créneau"}
                     </p>
-                    <p className="text-sm text-neutral-500">
+                    <p className="text-sm text-nori/60">
                       {d.reserved} / {d.max_meals} repas réservés · clôture {formatCutoff(d.cutoff_at)}
                     </p>
                   </div>
-                  <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold ${d.is_open ? "bg-green-100 text-green-800" : "bg-neutral-200 text-neutral-600"}`}>
+                  <span className={`whitespace-nowrap rounded-full px-3 py-0.5 text-xs font-bold ${d.is_open ? "bg-edamame text-nori" : "bg-nori/10 text-nori/60"}`}>
                     {d.is_open ? "Ouvert" : "Fermé"}
                   </span>
                 </div>
@@ -120,7 +120,7 @@ export default async function DaysPage({
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-1 block text-sm font-medium text-neutral-700">{label}</span>
+      <span className="mb-1 block text-sm font-medium text-nori/80">{label}</span>
       {children}
     </label>
   );

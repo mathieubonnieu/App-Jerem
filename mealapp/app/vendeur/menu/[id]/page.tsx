@@ -26,7 +26,7 @@ export default async function EditDishPage({
 
   return (
     <div>
-      <h1 className="mb-4 text-xl font-bold">Modifier « {dish.name} »</h1>
+      <h1 className="mb-4 font-display text-2xl font-extrabold">Modifier « {dish.name} »</h1>
       <Notice error={error} />
       <DishForm dish={dish} />
     </div>

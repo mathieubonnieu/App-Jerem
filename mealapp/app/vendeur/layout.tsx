@@ -6,17 +6,16 @@ export default async function VendorLayout({ children }: { children: React.React
 
   return (
     <div className="flex-1">
-      {/* Bandeau sombre : on voit tout de suite qu'on est côté vendeur */}
-      <div className="border-b border-neutral-800 bg-neutral-900 text-white">
-        <div className="mx-auto max-w-3xl px-5 pt-4">
-          <p className="text-xs font-semibold uppercase tracking-widest text-orange-400">
-            Espace vendeur
+      <div className="bg-nori text-white">
+        <div className="mx-auto max-w-3xl px-5 pt-5">
+          <p className="text-sm text-edamame">Espace vendeur</p>
+          <p className="font-display text-3xl font-extrabold">
+            Bonjour {profile?.first_name || "chef"} 👨‍🍳
           </p>
-          <p className="text-lg font-bold">Bonjour {profile?.first_name || "chef"} 👨‍🍳</p>
           <VendorNav />
         </div>
       </div>
-      <div className="mx-auto w-full max-w-3xl px-5 py-6">{children}</div>
+      <div className="mx-auto w-full max-w-3xl px-5 py-8">{children}</div>
     </div>
   );
 }

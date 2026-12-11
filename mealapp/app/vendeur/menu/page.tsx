@@ -25,23 +25,23 @@ export default async function MenuPage({
     <div>
       <Notice error={error} ok={ok} />
       <div className="mb-4 flex items-center justify-between">
-        <h1 className="text-xl font-bold">Menu</h1>
+        <h1 className="font-display text-2xl font-extrabold">Menu</h1>
         <ButtonLink href="/vendeur/menu/nouveau" size="sm">+ Nouveau plat</ButtonLink>
       </div>
 
-      {dishes?.length === 0 && <p className="text-neutral-500">Aucun plat pour le moment.</p>}
+      {dishes?.length === 0 && <p className="text-nori/60">Aucun plat pour le moment.</p>}
 
       <ul className="space-y-3">
         {dishes?.map((d) => (
-          <li key={d.id} className={`rounded-2xl border bg-white p-4 ${d.is_active ? "border-neutral-200" : "border-dashed border-neutral-300 opacity-70"}`}>
+          <li key={d.id} className={`rounded-3xl bg-white p-4 ${d.is_active ? "ring-1 ring-nori/10" : "border-2 border-dashed border-nori/20 opacity-70"}`}>
             <div className="flex items-start justify-between gap-3">
               <div>
                 <p className="font-semibold">{d.name}</p>
-                <p className="mt-0.5 text-sm text-neutral-500">{d.description || "Pas de composition renseignée"}</p>
+                <p className="mt-0.5 text-sm text-nori/60">{d.description || "Pas de composition renseignée"}</p>
               </div>
               <div className="text-right">
-                <p className="font-bold text-orange-700">{formatPrice(d.base_price_cents)}</p>
-                <span className={`text-xs font-semibold ${d.is_active ? "text-green-700" : "text-neutral-500"}`}>
+                <p className="font-bold text-umeboshi">{formatPrice(d.base_price_cents)}</p>
+                <span className={`text-xs font-semibold ${d.is_active ? "text-nori" : "text-nori/60"}`}>
                   {d.is_active ? "Visible" : "Masqué"}
                 </span>
               </div>
@@ -50,7 +50,7 @@ export default async function MenuPage({
             {d.allergens.length > 0 && (
               <p className="mt-2 flex flex-wrap gap-1">
                 {d.allergens.map((a: string) => (
-                  <span key={a} className="rounded-md bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900">
+                  <span key={a} className="rounded-md bg-sesame px-2.5 py-0.5 text-xs font-bold text-nori">
                     {ALLERGEN_LABELS[a] ?? a}
                   </span>
                 ))}
