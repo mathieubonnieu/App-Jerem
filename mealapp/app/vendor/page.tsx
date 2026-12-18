@@ -35,11 +35,11 @@ export default async function VendorDashboard() {
           <ul className="mt-3 space-y-2 font-medium">
             <li>
               {hasDish ? "✅" : "⬜"}{" "}
-              <Link href="/vendeur/menu" className="underline underline-offset-2">Ajoute au moins un plat au menu</Link>
+              <Link href="/vendor/menu" className="underline underline-offset-2">Ajoute au moins un plat au menu</Link>
             </li>
             <li>
               {hasDay ? "✅" : "⬜"}{" "}
-              <Link href="/vendeur/jours" className="underline underline-offset-2">Ouvre un jour de service et ses créneaux</Link>
+              <Link href="/vendor/days" className="underline underline-offset-2">Ouvre un jour de service et ses créneaux</Link>
             </li>
           </ul>
         </section>
@@ -48,7 +48,7 @@ export default async function VendorDashboard() {
       <section>
         <div className="mb-3 flex items-end justify-between">
           <h2 className="text-2xl font-extrabold">Prochains services</h2>
-          <Link href="/vendeur/jours" className="text-sm font-semibold text-umeboshi hover:underline">
+          <Link href="/vendor/days" className="text-sm font-semibold text-umeboshi hover:underline">
             Gérer les jours
           </Link>
         </div>

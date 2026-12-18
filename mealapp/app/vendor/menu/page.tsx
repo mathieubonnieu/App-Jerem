@@ -26,7 +26,7 @@ export default async function MenuPage({
       <Notice error={error} ok={ok} />
       <div className="mb-4 flex items-center justify-between">
         <h1 className="font-display text-2xl font-extrabold">Menu</h1>
-        <ButtonLink href="/vendeur/menu/nouveau" size="sm">+ Nouveau plat</ButtonLink>
+        <ButtonLink href="/vendor/menu/new" size="sm">+ Nouveau plat</ButtonLink>
       </div>
 
       {dishes?.length === 0 && <p className="text-nori/60">Aucun plat pour le moment.</p>}
@@ -58,7 +58,7 @@ export default async function MenuPage({
             )}
 
             <div className="mt-3 flex flex-wrap gap-2">
-              <ButtonLink href={`/vendeur/menu/${d.id}`} variant="outline" size="sm">Modifier</ButtonLink>
+              <ButtonLink href={`/vendor/menu/${d.id}`} variant="outline" size="sm">Modifier</ButtonLink>
               <form action={toggleDish}>
                 <input type="hidden" name="id" value={d.id} />
                 <input type="hidden" name="active" value={String(!d.is_active)} />

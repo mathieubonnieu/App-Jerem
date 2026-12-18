@@ -4,9 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const tabs = [
-  { href: "/vendeur", label: "Tableau de bord", exact: true },
-  { href: "/vendeur/jours", label: "Jours & créneaux" },
-  { href: "/vendeur/menu", label: "Menu" },
+  { href: "/vendor", label: "Tableau de bord", exact: true },
+  { href: "/vendor/days", label: "Jours & créneaux" },
+  { href: "/vendor/menu", label: "Menu" },
 ];
 
 // Prévus dans les prochaines étapes

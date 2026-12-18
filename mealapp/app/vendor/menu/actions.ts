@@ -19,7 +19,7 @@ export async function saveDish(formData: FormData) {
   const allergens = formData.getAll("allergens").map(String).filter((a) => a in ALLERGEN_LABELS);
   const isActive = formData.get("is_active") === "on";
 
-  const formPath = id ? `/vendeur/menu/${id}` : "/vendeur/menu/nouveau";
+  const formPath = id ? `/vendor/menu/${id}` : "/vendor/menu/new";
   if (!name) back(formPath, "error", "Le nom du plat est obligatoire.");
   if (!Number.isFinite(priceEuros) || priceEuros < 0) back(formPath, "error", "Le prix n’est pas valide.");
 
@@ -38,7 +38,7 @@ export async function saveDish(formData: FormData) {
   if (error) back(formPath, "error", error.message);
 
   revalidatePath("/", "layout");
-  back("/vendeur/menu", "ok", id ? "Plat modifié." : "Plat ajouté au menu.");
+  back("/vendor/menu", "ok", id ? "Plat modifié." : "Plat ajouté au menu.");
 }
 
 export async function toggleDish(formData: FormData) {
@@ -47,10 +47,10 @@ export async function toggleDish(formData: FormData) {
   const active = formData.get("active") === "true";
 
   const { error } = await supabase.from("dishes").update({ is_active: active }).eq("id", id);
-  if (error) back("/vendeur/menu", "error", error.message);
+  if (error) back("/vendor/menu", "error", error.message);
 
   revalidatePath("/", "layout");
-  back("/vendeur/menu", "ok", active ? "Plat visible par les clients." : "Plat masqué du menu.");
+  back("/vendor/menu", "ok", active ? "Plat visible par les clients." : "Plat masqué du menu.");
 }
 
 export async function deleteDish(formData: FormData) {
@@ -60,7 +60,7 @@ export async function deleteDish(formData: FormData) {
   const { error } = await supabase.from("dishes").delete().eq("id", id);
   if (error) {
     back(
-      "/vendeur/menu",
+      "/vendor/menu",
       "error",
       error.code === "23503"
         ? "Ce plat a déjà été commandé : masque-le plutôt que de le supprimer."
@@ -69,5 +69,5 @@ export async function deleteDish(formData: FormData) {
   }
 
   revalidatePath("/", "layout");
-  back("/vendeur/menu", "ok", "Plat supprimé.");
+  back("/vendor/menu", "ok", "Plat supprimé.");
 }

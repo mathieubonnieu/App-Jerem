@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { requireVendor } from "@/lib/vendor";
 
 const back = (kind: "error" | "ok", msg: string) =>
-  redirect(`/vendeur/jours?${kind}=${encodeURIComponent(msg)}`);
+  redirect(`/vendor/days?${kind}=${encodeURIComponent(msg)}`);
 
 export async function createDay(formData: FormData) {
   const { supabase } = await requireVendor();
@@ -30,7 +30,7 @@ export async function createDay(formData: FormData) {
 
   if (error) back("error", error.code === "23505" ? "Ce jour existe déjà." : error.message);
 
-  revalidatePath("/vendeur", "layout");
+  revalidatePath("/vendor", "layout");
   back("ok", "Jour de service créé avec ses créneaux.");
 }
 
@@ -42,7 +42,7 @@ export async function toggleDay(formData: FormData) {
   const { error } = await supabase.from("service_days").update({ is_open: open }).eq("id", id);
   if (error) back("error", error.message);
 
-  revalidatePath("/vendeur", "layout");
+  revalidatePath("/vendor", "layout");
   back("ok", open ? "Jour rouvert." : "Jour fermé : plus personne ne peut commander.");
 }
 
@@ -60,6 +60,6 @@ export async function deleteDay(formData: FormData) {
     );
   }
 
-  revalidatePath("/vendeur", "layout");
+  revalidatePath("/vendor", "layout");
   back("ok", "Jour supprimé.");
 }

@@ -58,7 +58,7 @@ export default function DishForm({ dish }: { dish?: Dish }) {
 
       <div className="flex gap-2">
         <Button className="flex-1">{dish ? "Enregistrer" : "Ajouter le plat"}</Button>
-        <ButtonLink href="/vendeur/menu" variant="ghost">Annuler</ButtonLink>
+        <ButtonLink href="/vendor/menu" variant="ghost">Annuler</ButtonLink>
       </div>
     </form>
   );

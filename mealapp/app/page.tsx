@@ -1,6 +1,6 @@
 import InstallBanner from "@/components/InstallBanner";
 import BowlArt from "@/components/BowlArt";
-import { Button } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/ui/Button";
 import { createClient } from "@/lib/supabase/server";
 import { ALLERGEN_LABELS, formatPrice } from "@/lib/allergens";
 import { todayParis, formatDay, hhmm } from "@/lib/dates";
@@ -144,9 +144,9 @@ export default async function HomePage() {
                 </div>
               </div>
 
-              <Button disabled className="mt-4 w-full">
-                Commander (bientôt)
-              </Button>
+              <ButtonLink href={`/order/${dish.id}`} className="mt-4 w-full">
+                Commander
+              </ButtonLink>
             </li>
           ))}
         </ul>

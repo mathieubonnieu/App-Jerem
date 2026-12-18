@@ -29,7 +29,8 @@ export async function updateSession(request: NextRequest) {
   const isLoggedIn = !!data?.claims;
 
   const path = request.nextUrl.pathname;
-  const isPrivate = path.startsWith("/vendeur") || path.startsWith("/commandes");
+  const isPrivate =
+    path.startsWith("/vendor") || path.startsWith("/order") || path.startsWith("/account");
 
   if (!isLoggedIn && isPrivate) {
     const url = request.nextUrl.clone();

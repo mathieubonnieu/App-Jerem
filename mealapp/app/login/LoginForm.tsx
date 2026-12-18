@@ -33,7 +33,7 @@ export default function LoginForm({ next }: { next: string }) {
       const { data: auth } = await supabase.auth.getUser();
       if (auth.user) {
         const { data } = await supabase.from("profiles").select("role").eq("id", auth.user.id).single();
-        if (data?.role === "vendor") target = "/vendeur";
+        if (data?.role === "vendor") target = "/vendor";
       }
     }
     // Rechargement complet voulu : le serveur relit la session fraîchement créée
