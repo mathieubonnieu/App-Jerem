@@ -8,6 +8,6 @@ export async function proxy(request: NextRequest) {
 export const config = {
   // Tout sauf fichiers statiques, images, icônes et manifeste
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|icons/|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|api/stripe/|icons/|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],
 };

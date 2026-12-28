@@ -19,5 +19,21 @@ export async function redeemCode(code: string): Promise<RedeemResult> {
         : "Impossible de valider pour le moment. Réessaie.",
     };
   }
-  return data as RedeemResult;
+
+  // Garde-fou : si la fonction SQL n'est pas à jour (migration 06 non exécutée), elle ne renvoie ni le nom
+  // de retrait ni le créneau. On le dit clairement plutôt que d'afficher « undefined ».
+  const r = data as RedeemResult | null;
+  const outdated =
+    !r ||
+    typeof r !== "object" ||
+    !("result" in r) ||
+    (r.result !== "not_found" && r.result !== "error" && (!("slot" in r) || !("name" in r)));
+  if (outdated) {
+    return {
+      result: "error",
+      message:
+        "La base de données n’est pas à jour : exécute migration_06_scan.sql dans le SQL Editor de Supabase. (Si la commande était valide, elle a peut-être été marquée comme retirée : vérifie dans « Commandes ».)",
+    };
+  }
+  return r;
 }
