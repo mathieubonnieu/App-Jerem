@@ -24,3 +24,16 @@ export function formatCutoff(iso: string) {
 }
 
 export const hhmm = (t: string) => String(t).slice(0, 5);
+
+export function formatDayShort(dateStr: string) {
+  return new Date(dateStr + "T12:00:00Z").toLocaleDateString("fr-FR", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC",
+  });
+}
+
+export function formatTime(iso: string) {
+  return new Date(iso).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris" });
+}

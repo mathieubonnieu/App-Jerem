@@ -5,12 +5,15 @@ import { usePathname } from "next/navigation";
 
 const tabs = [
   { href: "/vendor", label: "Tableau de bord", exact: true },
+  { href: "/vendor/orders", label: "Commandes" },
+  { href: "/vendor/scan", label: "Scan" },
   { href: "/vendor/days", label: "Jours & créneaux" },
   { href: "/vendor/menu", label: "Menu" },
+  { href: "/vendor/options", label: "Options" },
 ];
 
 // Prévus dans les prochaines étapes
-const soon = ["Commandes", "Scan", "Courses"];
+const soon = ["Courses"];
 
 export default function VendorNav() {
   const pathname = usePathname();
